@@ -29,3 +29,58 @@
   .publications .pub-teaser-wrap { width:100%; max-width:360px; }
   .publications .teaser { width:100%; max-width:360px; height:auto; }
 }
+
+
+/* ==========================================
+   Research Area Publications Layout
+   ========================================== */
+
+/* Research Area spacing */
+.publications .research-area {
+  margin-top: 2.6rem;
+}
+
+.publications .research-area:first-child {
+  margin-top: 1.2rem;
+}
+
+/* Large, left-aligned area headings */
+.publications .research-area-title {
+  text-align: left;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(128,128,128,0.3);
+}
+
+/* Fix papers without teaser images */
+.publications .pub-row.no-image {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.publications .pub-row.no-image .pub-content {
+  grid-column: 1 / -1;
+}
+
+/* Consistent paper spacing */
+.publications .research-area .bibliography > li {
+  margin-bottom: 30px;
+}
+
+/* Mobile heading */
+@media screen and (max-width: 700px) {
+  .publications .research-area-title {
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .publications .research-area {
+    margin-top: 2rem;
+  }
+
+  .publications .pub-row.no-image {
+    grid-template-columns: 1fr !important;
+  }
+}
