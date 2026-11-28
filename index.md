@@ -6,7 +6,7 @@ layout: homepage
 
 I am a **final-year undergraduate student** in the **Xidian University–Virginia Tech Joint Program**, majoring in Big Data Management and Application.
 
-My research focuses on **Embodied AI**, **Vision-Language Robot Learning**, **Long-Horizon Task Reasoning**, and **Interactive Multimodal Agents**. I am particularly interested in developing intelligent agents that can perceive multimodal environments, reason and plan over complex tasks, and interact reliably with the physical world.
+My research focuses on Multimodal AI, Embodied AI and World Models, and Efficient and Adaptive AI. I am particularly interested in multimodal understanding, reasoning and evaluation; physical reasoning and action planning with world models; and efficient learning and adaptive models.
 
 I am currently seeking **Ph.D. opportunities for Fall 2027**. Feel free to reach out for research collaboration or potential opportunities.
 
