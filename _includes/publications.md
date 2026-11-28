@@ -96,33 +96,23 @@
             </div>
             {% endif %}
 
+            {% unless is_under_review %}
+              {% if conference != '' %}
+              <div class="periodical">
+                <em>{{ conference }}</em>
+              </div>
+              {% endif %}
+            {% endunless %}
+
             {% if is_under_review %}
 
-              <div class="links">
-                <strong><i class="pub-note">Under Review</i></strong>
-              </div>
+            <div class="links">
+              <strong><i class="pub-note">Under Review</i></strong>
+            </div>
 
             {% else %}
 
-              {% if conference != '' or notes != '' %}
-
-              <div class="periodical">
-
-                {% if conference != '' %}
-                <em>{{ conference }}</em>
-                {% endif %}
-
-                {% if notes != '' %}
-                <strong class="publication-status">
-                  <i class="pub-note">{{ notes }}</i>
-                </strong>
-                {% endif %}
-
-              </div>
-
-              {% endif %}
-
-              {% if pdf_url != '' or arxiv_url != '' or code_url != '' or page_url != '' %}
+              {% if pdf_url != '' or arxiv_url != '' or code_url != '' or page_url != '' or notes != '' %}
 
               <div class="links">
 
@@ -152,6 +142,10 @@
                    class="btn btn-sm z-depth-0"
                    target="_blank"
                    rel="noopener">Page</a>
+                {% endif %}
+
+                {% if notes != '' %}
+                <strong><i class="pub-note">{{ notes }}</i></strong>
                 {% endif %}
 
               </div>
