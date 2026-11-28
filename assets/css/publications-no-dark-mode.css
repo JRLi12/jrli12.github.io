@@ -215,3 +215,145 @@
 }
 
 
+/* ==========================================
+   Publication Layout Refinement
+   ========================================== */
+
+/* Larger teaser images */
+
+.publications .pub-row.has-image {
+  display: grid !important;
+  grid-template-columns: 320px minmax(0, 1fr) !important;
+  column-gap: 22px !important;
+  align-items: center !important;
+  width: 100%;
+}
+
+.publications .pub-teaser-wrap {
+  position: relative;
+  width: 320px !important;
+  max-width: 100%;
+}
+
+.publications .teaser {
+  display: block;
+  width: 320px !important;
+  height: 150px !important;
+  max-width: 100%;
+  object-fit: contain !important;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, .28);
+}
+
+/* Keep conference badge */
+
+.publications .pub-teaser-wrap .badge {
+  position: absolute;
+  top: 7px;
+  left: -4px;
+}
+
+/* Papers without images */
+
+.publications .pub-row.no-image {
+  display: block !important;
+  width: 100%;
+}
+
+.publications .pub-row.no-image .pub-content {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.publications .pub-row.no-image .pub-teaser-wrap {
+  display: none !important;
+}
+
+/* Research area spacing */
+
+.publications .research-area {
+  margin-top: 32px;
+}
+
+.publications .research-area:first-child {
+  margin-top: 12px;
+}
+
+.publications .research-area-title {
+  margin-bottom: 22px !important;
+}
+
+/* Paper spacing */
+
+.publications .research-area .bibliography > li {
+  margin-bottom: 24px !important;
+}
+
+.publications .research-area .bibliography > li:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Conference information */
+
+.publications .periodical {
+  margin-bottom: 5px;
+}
+
+/* Links and publication status */
+
+.publications .links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.publications .links a.btn {
+  margin: 0;
+}
+
+.publications .links .pub-note {
+  display: inline-block;
+  color: #e74d3c;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 16px;
+  margin: 0 !important;
+  padding: 0;
+}
+
+.publications .pub-others {
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+/* Responsive layout */
+
+@media screen and (max-width: 700px) {
+
+  .publications .pub-row.has-image {
+    grid-template-columns: 1fr !important;
+    row-gap: 14px;
+  }
+
+  .publications .pub-teaser-wrap {
+    width: 100% !important;
+    max-width: 360px;
+  }
+
+  .publications .teaser {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 360px;
+  }
+
+  .publications .pub-row.no-image {
+    display: block !important;
+  }
+}
+
