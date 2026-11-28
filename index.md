@@ -13,9 +13,9 @@ I am currently seeking **Ph.D. opportunities for Fall 2027**. Feel free to reach
 
 ## Research Interests
 
-- **Embodied AI:** Vision-Language Robot Learning, Physical and Spatial Reasoning
-- **Multimodal Agents:** Multimodal Reasoning, Agent Evaluation, Reward Modeling
-- **Long-Horizon Reasoning:** Task Planning, Sequential Decision-Making, Interactive Agents
+- **Multimodal AI:** Multimodal Understanding, Reasoning, and Evaluation
+- **Embodied AI and World Models:** Physical Reasoning, World Models, and Action Planning
+- **Efficient and Adaptive AI:** Online Learning, Adaptive Models, and Efficient Inference
 
 
 <h2 id="research-experience">Research Experience</h2>
