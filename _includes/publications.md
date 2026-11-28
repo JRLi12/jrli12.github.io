@@ -18,6 +18,17 @@
       {% for link in area_pubs %}
 
       {% assign image_path = link.image | default: "" | strip %}
+      {% assign image_fit = link.image_fit | default: "" | strip %}
+      {% assign image_position = link.image_position | default: "" | strip %}
+      {% assign pdf_url = link.pdf | default: "" | strip %}
+      {% assign arxiv_url = link.arxiv | default: "" | strip %}
+      {% assign code_url = link.code | default: "" | strip %}
+      {% assign page_url = link.page | default: "" | strip %}
+      {% assign conference_short = link.conference_short | default: "" | strip %}
+      {% assign conference = link.conference | default: "" | strip %}
+      {% assign authors = link.authors | default: "" | strip %}
+      {% assign notes = link.notes | default: "" | strip %}
+      {% assign others = link.others | default: "" | strip %}
 
       <li>
 
@@ -29,13 +40,13 @@
 
             <img src="{{ image_path }}"
                  class="teaser img-fluid z-depth-1"
-                 alt="{{ link.title }}"
-                 {% if link.image_fit != blank or link.image_position != blank %}
-                 style="{% if link.image_fit != blank %}object-fit: {{ link.image_fit }} !important;{% endif %}{% if link.image_position != blank %} object-position: {{ link.image_position }};{% endif %}"
+                 alt="{{ link.title | escape }}"
+                 {% if image_fit != '' or image_position != '' %}
+                 style="{% if image_fit != '' %}object-fit: {{ image_fit }} !important;{% endif %}{% if image_position != '' %} object-position: {{ image_position }};{% endif %}"
                  {% endif %}>
 
-            {% if link.conference_short != blank %}
-            <abbr class="badge">{{ link.conference_short }}</abbr>
+            {% if conference_short != '' %}
+            <abbr class="badge">{{ conference_short }}</abbr>
             {% endif %}
 
           </div>
@@ -45,51 +56,107 @@
           <div class="pub-content">
 
             <div class="title">
-              {% if link.page != blank %}
-                <a href="{{ link.page }}" target="_blank" rel="noopener">{{ link.title }}</a>
-              {% elsif link.pdf != blank %}
-                <a href="{{ link.pdf }}" target="_blank" rel="noopener">{{ link.title }}</a>
+
+              {% if page_url != '' %}
+
+                <a href="{{ page_url }}" target="_blank" rel="noopener">
+                  {{ link.title }}
+                </a>
+
+              {% elsif pdf_url != '' %}
+
+                <a href="{{ pdf_url }}" target="_blank" rel="noopener">
+                  {{ link.title }}
+                </a>
+
+              {% elsif arxiv_url != '' %}
+
+                <a href="{{ arxiv_url }}" target="_blank" rel="noopener">
+                  {{ link.title }}
+                </a>
+
               {% else %}
+
                 {{ link.title }}
+
               {% endif %}
+
             </div>
 
-            {% if link.authors != blank %}
-            <div class="author">{{ link.authors }}</div>
+            {% if authors != '' %}
+
+            <div class="author">
+              {{ authors }}
+            </div>
+
             {% endif %}
 
-            {% if link.conference != blank %}
+            {% if conference != '' %}
+
             <div class="periodical">
-              <em>{{ link.conference }}</em>
+              <em>{{ conference }}</em>
             </div>
+
             {% endif %}
+
+            {% if pdf_url != '' or arxiv_url != '' or code_url != '' or page_url != '' or notes != '' %}
 
             <div class="links">
 
-              {% if link.pdf != blank %}
-              <a href="{{ link.pdf }}" class="btn btn-sm z-depth-0" target="_blank" rel="noopener">PDF</a>
+              {% if pdf_url != '' %}
+
+              <a href="{{ pdf_url }}"
+                 class="btn btn-sm z-depth-0"
+                 target="_blank"
+                 rel="noopener">PDF</a>
+
               {% endif %}
 
-              {% if link.arxiv != blank %}
-              <a href="{{ link.arxiv }}" class="btn btn-sm z-depth-0" target="_blank" rel="noopener">arXiv</a>
+              {% if arxiv_url != '' %}
+
+              <a href="{{ arxiv_url }}"
+                 class="btn btn-sm z-depth-0"
+                 target="_blank"
+                 rel="noopener">arXiv</a>
+
               {% endif %}
 
-              {% if link.code != blank %}
-              <a href="{{ link.code }}" class="btn btn-sm z-depth-0" target="_blank" rel="noopener">Code</a>
+              {% if code_url != '' %}
+
+              <a href="{{ code_url }}"
+                 class="btn btn-sm z-depth-0"
+                 target="_blank"
+                 rel="noopener">Code</a>
+
               {% endif %}
 
-              {% if link.page != blank %}
-              <a href="{{ link.page }}" class="btn btn-sm z-depth-0" target="_blank" rel="noopener">Page</a>
+              {% if page_url != '' %}
+
+              <a href="{{ page_url }}"
+                 class="btn btn-sm z-depth-0"
+                 target="_blank"
+                 rel="noopener">Page</a>
+
               {% endif %}
 
-              {% if link.notes != blank %}
-              <strong><i class="pub-note">{{ link.notes }}</i></strong>
+              {% if notes != '' %}
+
+              <strong>
+                <i class="pub-note">{{ notes }}</i>
+              </strong>
+
               {% endif %}
 
             </div>
 
-            {% if link.others != blank %}
-            <div class="pub-others">{{ link.others }}</div>
+            {% endif %}
+
+            {% if others != '' %}
+
+            <div class="pub-others">
+              {{ others }}
+            </div>
+
             {% endif %}
 
           </div>
