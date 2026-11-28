@@ -1,41 +1,107 @@
+
 <h2 id="publications">Publications</h2>
 
 <div class="publications">
-<ol class="bibliography">
 
-{% for link in site.data.publications.main %}
-<li>
-  <div class="pub-row{% unless link.image %} no-image{% endunless %}">
-    {% if link.image %}
-    <div class="pub-teaser-wrap">
-      <img src="{{ link.image }}"
-           class="teaser img-fluid z-depth-1"
-           alt="{{ link.title }}"
-           {% if link.image_fit %}style="object-fit: {{ link.image_fit }} !important;"{% endif %}>
-      {% if link.conference_short %}<abbr class="badge">{{ link.conference_short }}</abbr>{% endif %}
-    </div>
-    {% endif %}
+{% for area in site.data.publications.areas %}
 
-    <div class="pub-content">
-      <div class="title">
-        {% if link.page %}<a href="{{ link.page }}" target="_blank" rel="noopener">{{ link.title }}</a>
-        {% elsif link.pdf %}<a href="{{ link.pdf }}" target="_blank" rel="noopener">{{ link.title }}</a>
-        {% else %}{{ link.title }}{% endif %}
-      </div>
-      {% if link.authors %}<div class="author">{{ link.authors }}</div>{% endif %}
-      {% if link.conference %}<div class="periodical"><em>{{ link.conference }}</em></div>{% endif %}
-      <div class="links">
-        {% if link.pdf %}<a href="{{ link.pdf }}" class="btn btn-sm z-depth-0" target="_blank" rel="noopener">PDF</a>{% endif %}
-        {% if link.arxiv %}<a href="{{ link.arxiv }}" class="btn btn-sm z-depth-0" target="_blank" rel="noopener">arXiv</a>{% endif %}
-        {% if link.code %}<a href="{{ link.code }}" class="btn btn-sm z-depth-0" target="_blank" rel="noopener">Code</a>{% endif %}
-        {% if link.page %}<a href="{{ link.page }}" class="btn btn-sm z-depth-0" target="_blank" rel="noopener">Page</a>{% endif %}
-        {% if link.notes %}<strong><i class="pub-note">{{ link.notes }}</i></strong>{% endif %}
-      </div>
-      {% if link.others %}<div class="pub-others">{{ link.others }}</div>{% endif %}
-    </div>
-  </div>
-</li>
+  {% assign area_pubs = site.data.publications.main | where: "area", area.key %}
+
+  {% if area_pubs.size > 0 %}
+
+  <section class="research-area">
+
+    <h3 class="research-area-title">{{ area.title }}</h3>
+
+    <ol class="bibliography">
+
+      {% for link in area_pubs %}
+
+      <li>
+
+        <div class="pub-row{% unless link.image != blank %} no-image{% endunless %}">
+
+          {% if link.image != blank %}
+          <div class="pub-teaser-wrap">
+
+            <img src="{{ link.image }}"
+                 class="teaser img-fluid z-depth-1"
+                 alt="{{ link.title }}"
+                 {% if link.image_fit != blank or link.image_position != blank %}
+                 style="{% if link.image_fit != blank %}object-fit: {{ link.image_fit }} !important;{% endif %}{% if link.image_position != blank %} object-position: {{ link.image_position }};{% endif %}"
+                 {% endif %}>
+
+            {% if link.conference_short != blank %}
+            <abbr class="badge">{{ link.conference_short }}</abbr>
+            {% endif %}
+
+          </div>
+          {% endif %}
+
+          <div class="pub-content">
+
+            <div class="title">
+              {% if link.page != blank %}
+                <a href="{{ link.page }}" target="_blank" rel="noopener">{{ link.title }}</a>
+              {% elsif link.pdf != blank %}
+                <a href="{{ link.pdf }}" target="_blank" rel="noopener">{{ link.title }}</a>
+              {% else %}
+                {{ link.title }}
+              {% endif %}
+            </div>
+
+            {% if link.authors != blank %}
+            <div class="author">{{ link.authors }}</div>
+            {% endif %}
+
+            {% if link.conference != blank %}
+            <div class="periodical">
+              <em>{{ link.conference }}</em>
+            </div>
+            {% endif %}
+
+            <div class="links">
+
+              {% if link.pdf != blank %}
+              <a href="{{ link.pdf }}" class="btn btn-sm z-depth-0" target="_blank" rel="noopener">PDF</a>
+              {% endif %}
+
+              {% if link.arxiv != blank %}
+              <a href="{{ link.arxiv }}" class="btn btn-sm z-depth-0" target="_blank" rel="noopener">arXiv</a>
+              {% endif %}
+
+              {% if link.code != blank %}
+              <a href="{{ link.code }}" class="btn btn-sm z-depth-0" target="_blank" rel="noopener">Code</a>
+              {% endif %}
+
+              {% if link.page != blank %}
+              <a href="{{ link.page }}" class="btn btn-sm z-depth-0" target="_blank" rel="noopener">Page</a>
+              {% endif %}
+
+              {% if link.notes != blank %}
+              <strong><i class="pub-note">{{ link.notes }}</i></strong>
+              {% endif %}
+
+            </div>
+
+            {% if link.others != blank %}
+            <div class="pub-others">{{ link.others }}</div>
+            {% endif %}
+
+          </div>
+
+        </div>
+
+      </li>
+
+      {% endfor %}
+
+    </ol>
+
+  </section>
+
+  {% endif %}
+
 {% endfor %}
 
-</ol>
 </div>
