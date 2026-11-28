@@ -17,14 +17,17 @@
 
       {% for link in area_pubs %}
 
+      {% assign image_path = link.image | default: "" | strip %}
+
       <li>
 
-        <div class="pub-row{% unless link.image != blank %} no-image{% endunless %}">
+        <div class="pub-row{% if image_path != '' %} has-image{% else %} no-image{% endif %}">
 
-          {% if link.image != blank %}
+          {% if image_path != '' %}
+
           <div class="pub-teaser-wrap">
 
-            <img src="{{ link.image }}"
+            <img src="{{ image_path }}"
                  class="teaser img-fluid z-depth-1"
                  alt="{{ link.title }}"
                  {% if link.image_fit != blank or link.image_position != blank %}
@@ -36,6 +39,7 @@
             {% endif %}
 
           </div>
+
           {% endif %}
 
           <div class="pub-content">
