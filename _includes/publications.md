@@ -53,11 +53,9 @@
                  {% endif %}>
 
             {% unless is_under_review %}
-
               {% if conference_short != '' %}
               <abbr class="badge">{{ conference_short }}</abbr>
               {% endif %}
-
             {% endunless %}
 
           </div>
@@ -74,21 +72,15 @@
 
               {% elsif page_url != '' %}
 
-                <a href="{{ page_url }}"
-                   target="_blank"
-                   rel="noopener">{{ link.title }}</a>
+                <a href="{{ page_url }}" target="_blank" rel="noopener">{{ link.title }}</a>
 
               {% elsif pdf_url != '' %}
 
-                <a href="{{ pdf_url }}"
-                   target="_blank"
-                   rel="noopener">{{ link.title }}</a>
+                <a href="{{ pdf_url }}" target="_blank" rel="noopener">{{ link.title }}</a>
 
               {% elsif arxiv_url != '' %}
 
-                <a href="{{ arxiv_url }}"
-                   target="_blank"
-                   rel="noopener">{{ link.title }}</a>
+                <a href="{{ arxiv_url }}" target="_blank" rel="noopener">{{ link.title }}</a>
 
               {% else %}
 
@@ -99,81 +91,67 @@
             </div>
 
             {% if authors != '' %}
-
             <div class="author">
               {{ authors }}
             </div>
-
             {% endif %}
 
-            {% unless is_under_review %}
+            {% if is_under_review %}
 
-              {% if conference != '' %}
+              <div class="links">
+                <strong><i class="pub-note">Under Review</i></strong>
+              </div>
+
+            {% else %}
+
+              {% if conference != '' or notes != '' %}
 
               <div class="periodical">
+
+                {% if conference != '' %}
                 <em>{{ conference }}</em>
+                {% endif %}
+
+                {% if notes != '' %}
+                <strong class="publication-status">
+                  <i class="pub-note">{{ notes }}</i>
+                </strong>
+                {% endif %}
+
               </div>
 
               {% endif %}
 
-            {% endunless %}
-
-            {% if is_under_review %}
-
-            <div class="links">
-              <strong>
-                <i class="pub-note">Under Review</i>
-              </strong>
-            </div>
-
-            {% else %}
-
-              {% if pdf_url != '' or arxiv_url != '' or code_url != '' or page_url != '' or notes != '' %}
+              {% if pdf_url != '' or arxiv_url != '' or code_url != '' or page_url != '' %}
 
               <div class="links">
 
                 {% if pdf_url != '' %}
-
                 <a href="{{ pdf_url }}"
                    class="btn btn-sm z-depth-0"
                    target="_blank"
                    rel="noopener">PDF</a>
-
                 {% endif %}
 
                 {% if arxiv_url != '' %}
-
                 <a href="{{ arxiv_url }}"
                    class="btn btn-sm z-depth-0"
                    target="_blank"
                    rel="noopener">arXiv</a>
-
                 {% endif %}
 
                 {% if code_url != '' %}
-
                 <a href="{{ code_url }}"
                    class="btn btn-sm z-depth-0"
                    target="_blank"
                    rel="noopener">Code</a>
-
                 {% endif %}
 
                 {% if page_url != '' %}
-
                 <a href="{{ page_url }}"
                    class="btn btn-sm z-depth-0"
                    target="_blank"
                    rel="noopener">Page</a>
-
-                {% endif %}
-
-                {% if notes != '' %}
-
-                <strong>
-                  <i class="pub-note">{{ notes }}</i>
-                </strong>
-
                 {% endif %}
 
               </div>
@@ -183,11 +161,9 @@
             {% endif %}
 
             {% if others != '' %}
-
             <div class="pub-others">
               {{ others }}
             </div>
-
             {% endif %}
 
           </div>
