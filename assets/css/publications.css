@@ -171,3 +171,46 @@
     display: block !important;
   }
 }
+
+
+/* ==========================================
+   Inline Publication Status
+   ========================================== */
+
+.publications .periodical .publication-status {
+  display: inline !important;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+.publications .periodical .pub-note {
+  display: inline !important;
+  color: #e74d3c;
+  font-style: italic;
+  font-weight: 700;
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.publications .links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.publications .links a.btn {
+  margin: 0;
+}
+
+.publications .links .pub-note {
+  display: inline;
+  color: #e74d3c;
+  font-style: italic;
+  font-weight: 700;
+  margin: 0;
+}
+
