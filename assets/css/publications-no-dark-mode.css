@@ -84,3 +84,91 @@
     grid-template-columns: 1fr !important;
   }
 }
+
+
+/* ==========================================
+   Final Research Area Publication Layout
+   ========================================== */
+
+/* Area headings */
+.publications .research-area {
+  margin-top: 2.5rem;
+}
+
+.publications .research-area:first-child {
+  margin-top: 1.2rem;
+}
+
+.publications .research-area-title {
+  text-align: left;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(128,128,128,0.3);
+}
+
+/* Papers with images: image left, text right */
+.publications .pub-row.has-image {
+  display: grid !important;
+  grid-template-columns: 290px minmax(0, 1fr) !important;
+  column-gap: 32px;
+  align-items: center;
+  width: 100%;
+}
+
+/* Papers without images: full-width left alignment */
+.publications .pub-row.no-image {
+  display: block !important;
+  grid-template-columns: none !important;
+  width: 100%;
+}
+
+.publications .pub-row.no-image .pub-content {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+/* Never display an empty teaser area */
+.publications .pub-row.no-image .pub-teaser-wrap {
+  display: none !important;
+}
+
+/* Paper spacing */
+.publications .research-area .bibliography > li {
+  margin-bottom: 30px;
+}
+
+/* Responsive */
+@media screen and (max-width: 700px) {
+
+  .publications .research-area-title {
+    font-size: 1.3rem;
+  }
+
+  .publications .pub-row.has-image {
+    grid-template-columns: 1fr !important;
+    row-gap: 12px;
+  }
+
+  .publications .pub-teaser-wrap {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .publications .teaser {
+    width: 100% !important;
+    max-width: 360px;
+    height: auto !important;
+  }
+
+  .publications .pub-row.no-image {
+    display: block !important;
+  }
+}
+
