@@ -76,6 +76,8 @@ main:
     authors: "<strong>Jierui Li*</strong>, Zhuodong Liu*, Weidong Tang, Jixian Liu, Shuning Zhang, Zhi Zheng, Lingxing Kong"
     conference_short: "WSDM 2027"
     conference: "The Twentieth International Conference on Web Search and Data Mining (WSDM), 2027."
+    pdf: "https://arxiv.org/pdf/2611.37305"
+    arxiv: "https://arxiv.org/abs/2611.37305"
     notes: "Main"
     others: "* Equal contribution."
 
